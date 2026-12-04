@@ -13,10 +13,8 @@
     <style>
         :root {
             --bg: #07040a;
-            --accent-pink: #ec4899;
-            --accent-purple: #a855f7;
-            --accent-fuchsia: #d946ef;
-            --card: #120b18;
+            --pink: #f472b6;
+            --purple: #c084fc;
         }
 
         html, body {
@@ -37,11 +35,11 @@
             font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
-        /* Reveal Animation Styles */
+        /* Minimalist Reveal */
         .reveal {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(20px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .reveal.active {
@@ -49,40 +47,19 @@
             transform: translateY(0);
         }
 
-        /* Custom Floating Animations */
-        @keyframes float-orb-left {
-            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
-            50% { transform: translateY(-22px) translateX(10px) scale(1.04); }
-        }
-
-        @keyframes float-orb-right {
-            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
-            50% { transform: translateY(22px) translateX(-10px) scale(1.05); }
-        }
-
-        .animate-float-left {
-            animation: float-orb-left 12s ease-in-out infinite;
-        }
-
-        .animate-float-right {
-            animation: float-orb-right 14s ease-in-out infinite;
-        }
-
         /* Glowing ASCII Horse Art */
         @keyframes neon-horse-pulse {
             0%, 100% {
                 text-shadow:
-                    0 0 6px rgba(244, 114, 182, 0.75),
-                    0 0 18px rgba(217, 70, 239, 0.55),
-                    0 0 36px rgba(168, 85, 247, 0.45);
-                filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.35));
+                    0 0 6px rgba(244, 114, 182, 0.7),
+                    0 0 18px rgba(217, 70, 239, 0.45),
+                    0 0 32px rgba(168, 85, 247, 0.35);
             }
             50% {
                 text-shadow:
                     0 0 10px rgba(249, 168, 212, 0.95),
-                    0 0 26px rgba(236, 72, 153, 0.75),
-                    0 0 52px rgba(168, 85, 247, 0.65);
-                filter: drop-shadow(0 0 20px rgba(217, 70, 239, 0.55));
+                    0 0 26px rgba(236, 72, 153, 0.7),
+                    0 0 46px rgba(168, 85, 247, 0.55);
             }
         }
 
@@ -94,7 +71,7 @@
         }
 
         .ascii-horse-super {
-            animation: neon-horse-pulse 1.4s ease-in-out infinite !important;
+            animation: neon-horse-pulse 1.2s ease-in-out infinite !important;
             color: #fdf2f8 !important;
         }
 
@@ -104,28 +81,15 @@
             inset: 0;
             z-index: 45;
             pointer-events: none;
-            opacity: 0.045;
+            opacity: 0.04;
             mix-blend-mode: overlay;
             background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-        }
-
-        /* Parallax Container Effect (Desktop only via JS) */
-        .parallax-card-up {
-            transform: translateY(var(--scroll-offset-up, 0px));
-            transition: transform 0.1s linear;
-        }
-
-        .parallax-card-down {
-            transform: translateY(var(--scroll-offset-down, 0px));
-            transition: transform 0.1s linear;
         }
 
         /* Candle Flame Animation */
         @keyframes flicker {
             0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
-            25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
-            50% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 0.9; }
-            75% { transform: scale(1.05, 0.98) rotate(1.5deg); opacity: 1; }
+            50% { transform: scale(0.95, 1.06) rotate(2deg); opacity: 1; }
         }
 
         .candle-flame {
@@ -137,396 +101,257 @@
             animation: none;
             opacity: 0;
             transform: scale(0.2) translateY(-14px);
-            transition: all 0.5s ease-out;
+            transition: all 0.45s ease-out;
         }
 
-        /* Surprise Envelope / Card Reveal */
+        /* Surprise Reveal */
         .surprise-panel {
             max-height: 0;
             opacity: 0;
             overflow: hidden;
-            transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            transition: max-height 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
         }
 
         .surprise-panel.open {
-            max-height: 900px;
+            max-height: 700px;
             opacity: 1;
         }
 
-        /* Confetti Canvas */
         #celebration-canvas {
             position: fixed;
             inset: 0;
             z-index: 60;
             pointer-events: none;
         }
-
-        /* Pink-Purple Atmospheric Hue */
-        .atmosphere-tint {
-            filter: hue-rotate(285deg) saturate(1.45) brightness(0.92);
-        }
     </style>
 </head>
-<body class="bg-[#07040a] text-[#fdf4ff] selection:bg-[#d946ef] selection:text-white">
+<body class="bg-[#07040a] text-[#fdf4ff] selection:bg-[#ec4899] selection:text-white">
 
-    <!-- Celebration Confetti / Stardust Canvas -->
     <canvas id="celebration-canvas"></canvas>
-
-    <!-- Global Noise Overlay -->
     <div class="noise-overlay"></div>
 
-    <!-- Navigation -->
-    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 md:py-7">
-        <div class="container mx-auto px-5 md:px-8 flex items-center justify-between">
-            <a href="#" class="text-xl sm:text-2xl font-bold tracking-tight font-serif bg-gradient-to-r from-pink-200 via-fuchsia-200 to-purple-300 bg-clip-text text-transparent">
+    <!-- Minimal Navigation -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-tight font-serif text-pink-200">
                 Madhura.
             </a>
 
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="#spirit" class="text-sm text-purple-200/70 hover:text-pink-200 transition-colors duration-300">Equine Spirit</a>
-                <a href="#moments" class="text-sm text-purple-200/70 hover:text-pink-200 transition-colors duration-300">Essence</a>
-                <a href="#gallery" class="text-sm text-purple-200/70 hover:text-pink-200 transition-colors duration-300">Gallery</a>
-                <a href="#surprise" class="text-sm text-purple-200/70 hover:text-pink-200 transition-colors duration-300">Surprise</a>
+            <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest text-purple-200/60">
+                <a href="#spirit" class="hover:text-pink-300 transition-colors">Equine Spirit</a>
+                <a href="#moments" class="hover:text-pink-300 transition-colors">Essence</a>
+                <a href="#surprise" class="hover:text-pink-300 transition-colors">Surprise</a>
             </div>
 
             <div class="flex items-center gap-2.5">
                 <button id="audio-toggle-btn" type="button" aria-label="Toggle birthday chime"
-                    class="w-10 h-10 rounded-full border border-pink-400/30 bg-purple-950/40 backdrop-blur-md flex items-center justify-center text-pink-200 hover:bg-pink-500/20 transition-all active:scale-95">
-                    <iconify-icon id="audio-icon" icon="lucide:music" class="text-base"></iconify-icon>
+                    class="w-9 h-9 rounded-full border border-pink-400/25 bg-[#110a16] flex items-center justify-center text-pink-200 hover:border-pink-400/60 transition-colors active:scale-95">
+                    <iconify-icon id="audio-icon" icon="lucide:music" class="text-sm"></iconify-icon>
                 </button>
-                <a href="#surprise" id="nav-wish-btn"
-                    class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-[0_0_20px_rgba(236,72,153,0.4)] hover:scale-105 active:scale-95 transition-all duration-300">
-                    <iconify-icon icon="lucide:sparkles" class="text-sm"></iconify-icon>
-                    <span>Birthday Wish</span>
+                <a href="#surprise"
+                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[#ec4899] text-white hover:bg-[#f472b6] active:scale-95 transition-all">
+                    <iconify-icon icon="lucide:sparkles" class="text-xs"></iconify-icon>
+                    <span>Wish</span>
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-28 pb-16 bg-[#07040a]">
-        <!-- Background Atmosphere (Tinted Pinkish-Purplish) -->
-        <div class="absolute inset-0 z-0 pointer-events-none select-none">
-            <div class="absolute inset-0 opacity-55 mix-blend-screen">
-                <img src="https://framerusercontent.com/images/9zvwRJAavKKacVyhFCwHyXW1U.png?width=1536&height=1024"
-                     alt=""
-                     class="w-full h-full object-cover object-center opacity-75 atmosphere-tint">
-            </div>
-            <!-- Pink & Purple Ambient Glows -->
-            <div class="absolute top-[-15%] left-[-10%] w-[75vw] h-[75vw] max-w-[650px] max-h-[650px] rounded-full bg-fuchsia-600/20 blur-[110px] animate-float-left"></div>
-            <div class="absolute bottom-[-15%] right-[-10%] w-[75vw] h-[75vw] max-w-[650px] max-h-[650px] rounded-full bg-pink-500/20 blur-[110px] animate-float-right"></div>
-            <div class="absolute inset-0 bg-gradient-to-b from-[#07040a]/40 via-transparent to-[#07040a] z-10"></div>
-        </div>
+    <!-- Landing Page: Hero + Minimal Photo Strip (No Descriptions) -->
+    <section class="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-16 sm:pb-20 bg-[#07040a] overflow-hidden">
+        <!-- Subtle ambient pink-purple glow -->
+        <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[85vw] max-w-[600px] h-[280px] rounded-full bg-fuchsia-600/15 blur-[120px] pointer-events-none"></div>
 
-        <!-- Hero Content -->
-        <div class="container mx-auto px-5 sm:px-6 relative z-20 text-center flex flex-col items-center justify-center">
-            <div id="hero-content-wrapper" class="max-w-4xl mx-auto w-full">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 relative z-20 w-full">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
                 <div class="reveal">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-pink-400/25 bg-purple-950/40 backdrop-blur-md text-[11px] sm:text-xs uppercase tracking-[0.22em] text-pink-200/90 mb-6">
-                        <span class="w-1.5 h-1.5 rounded-full bg-pink-400 animate-ping"></span>
-                        <span>A Celebration of You</span>
-                    </div>
+                    <span class="inline-block text-[11px] font-mono uppercase tracking-[0.25em] text-pink-300/75 mb-5">
+                        Celebrating Madhura
+                    </span>
                 </div>
 
-                <div class="reveal" style="transition-delay: 100ms;">
-                    <h1 class="text-5xl sm:text-6xl md:text-8xl font-medium leading-[1.05] tracking-tight mb-6 text-pink-50 font-serif"
-                        style="text-shadow: 0 0 28px rgba(236, 72, 153, 0.45), 0 0 60px rgba(168, 85, 247, 0.35);">
+                <div class="reveal" style="transition-delay: 80ms;">
+                    <h1 class="text-5xl sm:text-6xl md:text-7xl font-medium leading-[1.06] tracking-tight mb-5 text-pink-50 font-serif"
+                        style="text-shadow: 0 0 26px rgba(236, 72, 153, 0.35);">
                         Happy Birthday, <br />
-                        <span class="italic font-light bg-gradient-to-r from-pink-300 via-fuchsia-200 to-purple-300 bg-clip-text text-transparent">
-                            Madhura.
-                        </span>
+                        <span class="italic font-light text-pink-300">Madhura.</span>
                     </h1>
                 </div>
 
-                <div class="reveal" style="transition-delay: 220ms;">
-                    <p class="text-sm sm:text-base md:text-lg text-purple-100/80 max-w-xl mx-auto mb-10 font-light tracking-wide leading-relaxed px-2">
-                        To a spirit that moves with quiet grace, fearless poise, and the untamed rhythm of open skies. Today is entirely yours.
+                <div class="reveal" style="transition-delay: 160ms;">
+                    <p class="text-sm sm:text-base text-purple-200/70 font-light leading-relaxed mb-8">
+                        Poise in the saddle, light in every room, and an untamed spirit entirely your own.
                     </p>
                 </div>
 
-                <div class="reveal flex flex-col items-center gap-5" style="transition-delay: 340ms;">
+                <div class="reveal flex flex-wrap items-center justify-center gap-4" style="transition-delay: 240ms;">
                     <button id="hero-celebrate-btn" type="button"
-                        class="relative group cursor-pointer active:scale-95 transition-transform">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 blur-lg rounded-full opacity-55 group-hover:opacity-90 transition-opacity duration-500"></div>
-                        <div class="relative border border-pink-300/35 bg-[#14091d]/80 backdrop-blur-md px-7 py-3.5 rounded-full flex items-center gap-3 text-xs sm:text-sm text-pink-100 uppercase tracking-[0.2em] hover:bg-purple-900/50 transition-colors duration-300">
-                            <iconify-icon icon="lucide:sparkles" class="text-pink-300 text-base"></iconify-icon>
-                            <span>Tap to Celebrate</span>
-                        </div>
+                        class="px-6 py-3 rounded-full border border-pink-400/35 bg-[#120b18] text-xs uppercase tracking-[0.2em] text-pink-100 hover:border-pink-300 hover:bg-[#1a1023] active:scale-95 transition-all">
+                        Tap to Celebrate ✨
                     </button>
-
-                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[10px] sm:text-xs text-purple-200/50 uppercase tracking-widest mt-6 font-mono">
-                        <span id="current-time">11:11 PM</span>
-                        <span class="w-px h-3 bg-pink-300/25"></span>
-                        <span>MADHURA'S DAY</span>
-                        <span class="w-px h-3 bg-pink-300/25"></span>
-                        <span>BORN TO SHINE</span>
-                    </div>
+                    <span id="current-time" class="text-[11px] font-mono text-purple-300/45 tracking-widest uppercase">11:11 PM</span>
                 </div>
+            </div>
+
+            <!-- Landing Page Photos (Clean, Minimalist, No Captions/Descriptions) -->
+            <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" style="transition-delay: 300ms;">
+                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                        data-img="images/madhura-horse-dusk.png">
+                    <img src="images/madhura-horse-dusk.png" alt="Madhura"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                </button>
+
+                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                        data-img="images/madhura-horse-arena.jpg">
+                    <img src="images/madhura-horse-arena.jpg" alt="Madhura"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                </button>
+
+                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                        data-img="images/madhura-saree.jpg">
+                    <img src="images/madhura-saree.jpg" alt="Madhura"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                </button>
+
+                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                        data-img="images/madhura-drive.jpg">
+                    <img src="images/madhura-drive.jpg" alt="Madhura"
+                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- Equestrian Spirit & Glowing ASCII Horse Art Section -->
-    <section id="spirit" class="py-20 sm:py-28 md:py-36 relative overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[700px] h-[420px] bg-gradient-to-r from-pink-600/15 via-fuchsia-600/15 to-purple-700/15 blur-[120px] pointer-events-none"></div>
-
-        <div class="container mx-auto px-5 sm:px-6 relative z-10">
-            <div class="max-w-4xl mx-auto text-center reveal mb-12 sm:mb-16">
-                <span class="text-xs uppercase tracking-[0.25em] text-pink-300/80 font-mono block mb-4">In the Saddle &amp; Beyond</span>
-                <h2 class="text-3xl sm:text-5xl md:text-6xl leading-tight text-pink-50 mb-6 font-serif">
-                    Grace in motion, <span class="italic text-fuchsia-300">wild at heart.</span>
+    <!-- Equestrian Spirit & Glowing ASCII Horse Art -->
+    <section id="spirit" class="py-20 sm:py-28 relative">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6">
+            <div class="text-center reveal mb-12">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-pink-300/70 font-mono block mb-3">In the Saddle</span>
+                <h2 class="text-3xl sm:text-5xl font-serif text-pink-50">
+                    Grace in motion, <span class="italic text-purple-300">wild at heart.</span>
                 </h2>
             </div>
 
-            <!-- Glowing ASCII Horse Art Card -->
-            <div class="reveal max-w-3xl mx-auto mb-14 sm:mb-16">
-                <div class="relative rounded-3xl border border-pink-400/25 bg-gradient-to-b from-[#170b22]/90 to-[#0c0612]/95 p-5 sm:p-8 md:p-10 shadow-[0_0_50px_rgba(168,85,247,0.18)] overflow-hidden">
-                    <div class="flex items-center justify-between gap-3 mb-5 border-b border-pink-300/10 pb-4">
-                        <div class="flex items-center gap-2 text-xs font-mono text-pink-200/70">
-                            <span class="w-2.5 h-2.5 rounded-full bg-pink-400"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-                            <span class="ml-2 tracking-wider uppercase text-[10px] sm:text-xs">equine_spirit.ascii</span>
-                        </div>
-                        <button id="toggle-horse-art" type="button"
-                            class="px-3.5 py-1.5 rounded-full text-[11px] font-medium border border-pink-400/35 bg-pink-500/15 text-pink-200 hover:bg-pink-500/30 active:scale-95 transition-all">
-                            Switch Pose ✨
-                        </button>
-                    </div>
-
-                    <div class="flex justify-center overflow-x-auto py-2">
-                        <pre id="ascii-horse-display" class="font-mono-art ascii-horse-glow text-pink-200 text-[9px] sm:text-xs md:text-sm select-none text-left">
-                  ,--,
-            _ ___/ /\|
-        ,;'( )__, )  ~
-       //  //   '--;
-       '   \     | ^
-            ^    ^
-                        </pre>
-                    </div>
-
-                    <p id="ascii-caption" class="text-center text-xs sm:text-sm text-purple-200/65 mt-4 font-light italic">
-                        "Where the hoof meets the earth, the soul finds its wings."
-                    </p>
+            <!-- Minimal Matte ASCII Card (No Gradient) -->
+            <div class="reveal rounded-2xl border border-pink-400/20 bg-[#0d0812] p-5 sm:p-8 mb-14">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
+                    <span class="text-[11px] font-mono text-purple-300/55 uppercase tracking-wider">equine_spirit.ascii</span>
+                    <button id="toggle-horse-art" type="button"
+                        class="px-3 py-1 rounded-full text-[11px] font-mono border border-pink-400/30 text-pink-200 hover:bg-pink-500/15 active:scale-95 transition-all">
+                        switch pose
+                    </button>
                 </div>
+
+                <div class="flex justify-center overflow-x-auto py-2">
+                    <pre id="ascii-horse-display" class="font-mono-art ascii-horse-glow text-pink-300 text-[8.5px] sm:text-xs md:text-sm select-none text-left"></pre>
+                </div>
+
+                <p id="ascii-caption" class="text-center text-xs text-purple-200/50 mt-4 font-serif italic">
+                    "Where the hoof meets the earth, the soul finds its wings."
+                </p>
             </div>
 
-            <!-- Heartfelt Paragraphs about Horse Riding & Her Individuality -->
-            <div class="max-w-3xl mx-auto space-y-7 text-base sm:text-lg text-purple-100/80 font-light leading-relaxed reveal">
-                <p class="border-l-2 border-pink-400/50 pl-5 sm:pl-6">
+            <!-- Paragraphs on Horse Riding & Individuality -->
+            <div class="space-y-6 text-sm sm:text-base text-purple-100/75 font-light leading-relaxed reveal">
+                <p>
                     There is a rare kind of poetry in the way you belong to the saddle. Horse riding isn't just a pastime for you—it is a quiet language spoken through balance, trust, and steady breath. When you are beside a horse, the noise of the world fades into the rhythm of hooves, leaving only presence, courage, and calm command.
                 </p>
-                <p class="border-l-2 border-fuchsia-400/50 pl-5 sm:pl-6">
-                    It takes a special kind of heart to earn the trust of a creature so powerful and sensitive. You carry that same gentle strength into every corner of your life—unhurried, authentic, and effortlessly radiant. Whether you are walking the arena under bright skies or leaning in at dusk by the stables, your individuality shines brightest when you are true to what you love.
+                <p>
+                    It takes a special kind of heart to earn the trust of a creature so powerful and sensitive. You carry that same gentle strength into every corner of your life—unhurried, authentic, and effortlessly radiant. Your individuality shines brightest when you are true to what you love.
                 </p>
-                <p class="border-l-2 border-purple-400/50 pl-5 sm:pl-6">
+                <p>
                     As you step into a brand-new year, may your trails always be wide and sunlit, your leaps fearless, and your spirit forever free. Keep chasing horizons at your own pace, Madhura—the best rides are still ahead of you.
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- Essence / Parallax Cards Section (Pink-Purple & Velvet Obsidian) -->
-    <section id="moments" class="py-20 sm:py-32 relative overflow-hidden">
-        <div class="container mx-auto px-5 sm:px-6 relative z-10">
-            <div class="reveal mb-16 sm:mb-24 text-center">
-                <h2 class="text-4xl sm:text-5xl md:text-7xl font-serif text-pink-50">
-                    Define your <br />
-                    <span class="italic bg-gradient-to-r from-pink-300 via-fuchsia-300 to-purple-300 bg-clip-text text-transparent">golden year</span>
-                </h2>
-            </div>
+    <!-- Two Minimalist Solid Cards (No Gradients) -->
+    <section id="moments" class="py-16 sm:py-24 relative">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Card 1 - Solid Pinkish-Orchid -->
+                <div class="reveal bg-[#f472b6] rounded-3xl p-8 sm:p-10 aspect-[4/4.2] sm:aspect-[4/4.5] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div class="flex justify-between items-start">
+                        <iconify-icon icon="lucide:star" class="text-[#120718] text-2xl"></iconify-icon>
+                        <span class="text-[#120718] font-mono text-xs border border-[#120718]/25 px-2.5 py-0.5 rounded-full">01</span>
+                    </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                <!-- Card 1 - Pinkish-Purplish Radiant -->
-                <div class="parallax-card-down">
-                    <div class="reveal bg-gradient-to-br from-[#f472b6] via-[#d946ef] to-[#9333ea] rounded-3xl p-8 sm:p-10 md:p-12 aspect-[4/4.6] sm:aspect-[4/5] flex flex-col justify-between shadow-[0_20px_60px_rgba(217,70,239,0.28)] hover:shadow-[0_25px_70px_rgba(236,72,153,0.45)] transition-all duration-500 group cursor-pointer">
-                        <div class="flex justify-between items-start">
-                            <div class="w-12 h-12 rounded-full bg-black/15 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
-                                <iconify-icon icon="lucide:star" class="text-[#16081e] text-2xl"></iconify-icon>
-                            </div>
-                            <span class="text-[#16081e] font-medium text-sm border border-black/20 px-3 py-1 rounded-full">01</span>
-                        </div>
-
-                        <div>
-                            <h3 class="text-3xl sm:text-4xl md:text-5xl text-[#16081e] mb-4 leading-none tracking-tight font-serif font-semibold">
-                                Untamed <br />Grace
-                            </h3>
-                            <p class="text-[#1f0a29]/85 text-base sm:text-lg leading-snug font-medium">
-                                You carry a spark that turns ordinary moments into memories—poised in the saddle, luminous in every room.
-                            </p>
-                        </div>
-
-                        <div class="w-full h-px bg-black/15 mt-6"></div>
+                    <div>
+                        <h3 class="text-3xl sm:text-4xl text-[#120718] mb-3 leading-tight font-serif font-semibold">
+                            Untamed <br />Grace
+                        </h3>
+                        <p class="text-[#120718]/80 text-sm sm:text-base leading-relaxed font-normal">
+                            You carry a spark that turns ordinary moments into memories—poised in the saddle, luminous everywhere else.
+                        </p>
                     </div>
                 </div>
 
-                <!-- Card 2 - Deep Obsidian Plum -->
-                <div class="parallax-card-up md:mt-20">
-                    <div class="reveal bg-[#120a1a] border border-pink-400/20 rounded-3xl p-8 sm:p-10 md:p-12 aspect-[4/4.6] sm:aspect-[4/5] flex flex-col justify-between shadow-2xl group cursor-pointer hover:border-pink-400/60 transition-all duration-500" style="transition-delay: 150ms;">
-                        <div class="flex justify-between items-start">
-                            <div class="w-12 h-12 rounded-full bg-pink-500/15 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                                <iconify-icon icon="lucide:sparkles" class="text-pink-300 text-2xl"></iconify-icon>
-                            </div>
-                            <span class="text-pink-200/60 font-medium text-sm border border-pink-300/20 px-3 py-1 rounded-full">02</span>
-                        </div>
+                <!-- Card 2 - Solid Matte Plum-Obsidian -->
+                <div class="reveal bg-[#0e0913] border border-purple-400/25 rounded-3xl p-8 sm:p-10 aspect-[4/4.2] sm:aspect-[4/4.5] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1" style="transition-delay: 100ms;">
+                    <div class="flex justify-between items-start">
+                        <iconify-icon icon="lucide:sparkles" class="text-purple-300 text-2xl"></iconify-icon>
+                        <span class="text-purple-300/60 font-mono text-xs border border-purple-300/20 px-2.5 py-0.5 rounded-full">02</span>
+                    </div>
 
-                        <div>
-                            <h3 class="text-3xl sm:text-4xl md:text-5xl text-pink-50 mb-4 leading-none tracking-tight font-serif">
-                                Fearless <br />Horizons
-                            </h3>
-                            <p class="text-purple-200/70 text-base sm:text-lg leading-snug">
-                                Every year adds a deeper stride. May this chapter bring new adventures, calm confidence, and boundless joy.
-                            </p>
-                        </div>
-
-                        <div class="w-full h-px bg-pink-300/15 mt-6"></div>
+                    <div>
+                        <h3 class="text-3xl sm:text-4xl text-pink-50 mb-3 leading-tight font-serif">
+                            Fearless <br />Horizons
+                        </h3>
+                        <p class="text-purple-200/70 text-sm sm:text-base leading-relaxed font-light">
+                            Every year adds a deeper stride. May this chapter bring new adventures, calm confidence, and boundless joy.
+                        </p>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Subtle Dot Pattern -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] opacity-15 pointer-events-none"
-             style="background-image: radial-gradient(circle, #c084fc 1px, transparent 1px); background-size: 38px 38px;">
-        </div>
-    </section>
-
-    <!-- Photo Gallery Section -->
-    <section id="gallery" class="py-20 sm:py-28 relative">
-        <div class="container mx-auto px-5 sm:px-6">
-            <div class="max-w-3xl mx-auto text-center reveal mb-14 sm:mb-20">
-                <span class="text-xs uppercase tracking-[0.25em] text-pink-300/80 font-mono block mb-3">Captured Moments</span>
-                <h2 class="text-3xl sm:text-5xl font-serif text-pink-50">
-                    Snapshots of <span class="italic text-pink-300">Madhura</span>
-                </h2>
-                <p class="text-sm sm:text-base text-purple-200/65 mt-3 font-light">
-                    Tap any frame to view it up close.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
-                <!-- Photo 1 -->
-                <figure class="reveal gallery-item group relative rounded-3xl overflow-hidden border border-pink-400/20 bg-[#120b18] cursor-pointer active:scale-[0.99] transition-all duration-300"
-                        data-img="images/madhura-horse-dusk.png"
-                        data-caption="Twilight at the stables — quiet trust and calm evening light.">
-                    <div class="aspect-[4/5] overflow-hidden">
-                        <img src="images/madhura-horse-dusk.png" alt="Madhura embracing her horse at dusk"
-                             loading="lazy"
-                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
-                    </div>
-                    <figcaption class="p-5 sm:p-6 bg-gradient-to-t from-[#0b0510] via-[#0b0510]/90 to-transparent">
-                        <span class="text-[11px] font-mono uppercase tracking-widest text-pink-300">01 • Twilight Bond</span>
-                        <p class="text-sm sm:text-base text-pink-50/90 mt-1 font-serif italic">Quiet trust under painted evening skies.</p>
-                    </figcaption>
-                </figure>
-
-                <!-- Photo 2 -->
-                <figure class="reveal gallery-item group relative rounded-3xl overflow-hidden border border-purple-400/20 bg-[#120b18] cursor-pointer sm:mt-10 active:scale-[0.99] transition-all duration-300"
-                        style="transition-delay: 100ms;"
-                        data-img="images/madhura-horse-arena.jpg"
-                        data-caption="In her element — poise, focus, and bright arena mornings.">
-                    <div class="aspect-[4/5] overflow-hidden">
-                        <img src="images/madhura-horse-arena.jpg" alt="Madhura standing beside her horse in the arena"
-                             loading="lazy"
-                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
-                    </div>
-                    <figcaption class="p-5 sm:p-6 bg-gradient-to-t from-[#0b0510] via-[#0b0510]/90 to-transparent">
-                        <span class="text-[11px] font-mono uppercase tracking-widest text-fuchsia-300">02 • Arena Poise</span>
-                        <p class="text-sm sm:text-base text-pink-50/90 mt-1 font-serif italic">Ready for the next stride.</p>
-                    </figcaption>
-                </figure>
-
-                <!-- Photo 3 -->
-                <figure class="reveal gallery-item group relative rounded-3xl overflow-hidden border border-pink-400/20 bg-[#120b18] cursor-pointer active:scale-[0.99] transition-all duration-300"
-                        style="transition-delay: 150ms;"
-                        data-img="images/madhura-saree.jpg"
-                        data-caption="Timeless elegance — grace among the marigolds.">
-                    <div class="aspect-[4/5] overflow-hidden">
-                        <img src="images/madhura-saree.jpg" alt="Madhura in an indigo saree near marigold flowers"
-                             loading="lazy"
-                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
-                    </div>
-                    <figcaption class="p-5 sm:p-6 bg-gradient-to-t from-[#0b0510] via-[#0b0510]/90 to-transparent">
-                        <span class="text-[11px] font-mono uppercase tracking-widest text-purple-300">03 • Timeless Grace</span>
-                        <p class="text-sm sm:text-base text-pink-50/90 mt-1 font-serif italic">Elegance rooted in warmth.</p>
-                    </figcaption>
-                </figure>
-
-                <!-- Photo 4 -->
-                <figure class="reveal gallery-item group relative rounded-3xl overflow-hidden border border-purple-400/20 bg-[#120b18] cursor-pointer sm:mt-10 active:scale-[0.99] transition-all duration-300"
-                        style="transition-delay: 200ms;"
-                        data-img="images/madhura-drive.jpg"
-                        data-caption="Sunlit journeys — a smile that lights up every mile.">
-                    <div class="aspect-[4/5] overflow-hidden">
-                        <img src="images/madhura-drive.jpg" alt="Madhura smiling in the driver seat on a sunny day"
-                             loading="lazy"
-                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
-                    </div>
-                    <figcaption class="p-5 sm:p-6 bg-gradient-to-t from-[#0b0510] via-[#0b0510]/90 to-transparent">
-                        <span class="text-[11px] font-mono uppercase tracking-widest text-pink-300">04 • Sunlit Spirit</span>
-                        <p class="text-sm sm:text-base text-pink-50/90 mt-1 font-serif italic">Golden light and an unstoppable smile.</p>
-                    </figcaption>
-                </figure>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Surprise Section -->
-    <section id="surprise" class="py-20 sm:py-32 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-fuchsia-950/20 to-transparent pointer-events-none"></div>
-
-        <div class="container mx-auto px-5 sm:px-6 relative z-10 max-w-3xl">
-            <div class="reveal rounded-3xl border border-pink-400/30 bg-gradient-to-br from-[#190c26]/95 via-[#12081c]/95 to-[#0b0512]/95 p-7 sm:p-12 text-center shadow-[0_0_70px_rgba(217,70,239,0.2)]">
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500/25 to-purple-600/25 border border-pink-300/30 mb-6">
-                    <iconify-icon icon="lucide:gift" class="text-pink-300 text-2xl"></iconify-icon>
-                </div>
-
-                <h2 class="text-3xl sm:text-5xl font-serif text-pink-50 mb-4">
-                    A Birthday <span class="italic text-pink-300">Surprise</span>
+    <!-- Minimalist Interactive Surprise Section (No Gradients) -->
+    <section id="surprise" class="py-16 sm:py-24 relative">
+        <div class="max-w-2xl mx-auto px-5 sm:px-6">
+            <div class="reveal rounded-3xl border border-pink-400/20 bg-[#0e0913] p-7 sm:p-11 text-center">
+                <h2 class="text-3xl sm:text-4xl font-serif text-pink-50 mb-3">
+                    Make a <span class="italic text-pink-300">Wish</span>
                 </h2>
-                <p class="text-sm sm:text-base text-purple-200/75 max-w-md mx-auto mb-8 font-light">
-                    Close your eyes, make a silent wish, and tap the candles—then unveil your birthday note.
+                <p class="text-xs sm:text-sm text-purple-200/65 max-w-sm mx-auto mb-8 font-light">
+                    Tap each flame, then open your birthday note.
                 </p>
 
-                <!-- Interactive Candles -->
-                <div class="flex items-center justify-center gap-6 sm:gap-8 mb-8" id="candles-row">
-                    <button type="button" class="candle-btn group flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 1">
-                        <span class="candle-flame w-4 h-6 rounded-full bg-gradient-to-t from-pink-500 via-fuchsia-300 to-white shadow-[0_0_18px_#f472b6] mb-1 block"></span>
-                        <span class="w-3 h-12 rounded-t-sm bg-gradient-to-b from-pink-200 to-purple-400 border border-white/20 block"></span>
+                <!-- Minimal Candles -->
+                <div class="flex items-center justify-center gap-7 mb-7" id="candles-row">
+                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 1">
+                        <span class="candle-flame w-3.5 h-5 rounded-full bg-pink-300 shadow-[0_0_16px_#f472b6] mb-1 block"></span>
+                        <span class="w-2.5 h-10 rounded-t-sm bg-pink-400/80 block"></span>
                     </button>
-                    <button type="button" class="candle-btn group flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 2">
-                        <span class="candle-flame w-4 h-7 rounded-full bg-gradient-to-t from-purple-500 via-pink-300 to-white shadow-[0_0_20px_#e879f9] mb-1 block" style="animation-delay: 0.3s;"></span>
-                        <span class="w-3.5 h-14 rounded-t-sm bg-gradient-to-b from-fuchsia-200 to-pink-500 border border-white/20 block"></span>
+                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 2">
+                        <span class="candle-flame w-3.5 h-6 rounded-full bg-fuchsia-300 shadow-[0_0_18px_#e879f9] mb-1 block" style="animation-delay: 0.3s;"></span>
+                        <span class="w-2.5 h-12 rounded-t-sm bg-purple-400/80 block"></span>
                     </button>
-                    <button type="button" class="candle-btn group flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 3">
-                        <span class="candle-flame w-4 h-6 rounded-full bg-gradient-to-t from-pink-500 via-purple-300 to-white shadow-[0_0_18px_#c084fc] mb-1 block" style="animation-delay: 0.6s;"></span>
-                        <span class="w-3 h-12 rounded-t-sm bg-gradient-to-b from-purple-200 to-fuchsia-500 border border-white/20 block"></span>
+                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 3">
+                        <span class="candle-flame w-3.5 h-5 rounded-full bg-purple-200 shadow-[0_0_16px_#c084fc] mb-1 block" style="animation-delay: 0.6s;"></span>
+                        <span class="w-2.5 h-10 rounded-t-sm bg-fuchsia-400/80 block"></span>
                     </button>
                 </div>
 
-                <p id="candle-status" class="text-xs font-mono uppercase tracking-widest text-pink-300/80 mb-7">
-                    Tap each flame to make a wish
+                <p id="candle-status" class="text-[11px] font-mono uppercase tracking-widest text-pink-300/70 mb-7">
+                    3 flames lit
                 </p>
 
-                <!-- Surprise Reveal Button -->
                 <button id="open-surprise-btn" type="button"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm font-medium bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 text-white shadow-[0_10px_35px_rgba(236,72,153,0.45)] hover:scale-105 active:scale-95 transition-all duration-300">
-                    <iconify-icon icon="lucide:wand-2" class="text-lg"></iconify-icon>
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium bg-[#ec4899] text-white hover:bg-[#f472b6] active:scale-95 transition-all">
+                    <iconify-icon icon="lucide:wand-2" class="text-base"></iconify-icon>
                     <span id="surprise-btn-label">Unveil Birthday Note</span>
                 </button>
 
-                <!-- Hidden Surprise Message -->
-                <div id="surprise-panel" class="surprise-panel text-left mt-8">
-                    <div class="rounded-2xl border border-pink-300/25 bg-black/35 p-6 sm:p-8 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-mono uppercase tracking-widest text-pink-300">For Madhura</span>
-                            <span class="text-xs text-purple-300/70">✨ Birthday Blessing</span>
-                        </div>
-                        <p class="font-serif italic text-xl sm:text-2xl text-pink-100 leading-snug">
+                <div id="surprise-panel" class="surprise-panel text-left mt-7">
+                    <div class="rounded-2xl border border-pink-400/20 bg-[#08050b] p-6 space-y-3">
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-pink-300 block">For Madhura</span>
+                        <p class="font-serif italic text-lg sm:text-xl text-pink-100 leading-snug">
                             "May your spirit stay as boundless as an open pasture, and your joy as luminous as twilight."
                         </p>
-                        <p class="text-sm sm:text-base text-purple-100/80 font-light leading-relaxed">
-                            Here is to another year of bold dreams, effortless grace, unforgettable rides, and moments that make you smile just like the sunshine. Never stop being unapologetically you. Happy Birthday, Madhura!
+                        <p class="text-sm text-purple-200/75 font-light leading-relaxed">
+                            Here is to another year of bold dreams, effortless grace, unforgettable rides, and moments that make you smile just like the sunshine. Happy Birthday, Madhura!
                         </p>
                     </div>
                 </div>
@@ -534,34 +359,25 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-16 sm:py-20 border-t border-pink-300/10 bg-[#07040a] relative overflow-hidden">
-        <div class="container mx-auto px-5 sm:px-6 relative z-10">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
-                <div class="w-full md:w-auto">
-                    <h2 class="text-[14vw] md:text-[10vw] leading-[0.85] tracking-tighter bg-gradient-to-r from-pink-300/20 via-fuchsia-300/15 to-purple-300/20 bg-clip-text text-transparent font-bold select-none pointer-events-none font-serif">
-                        MADHURA.
-                    </h2>
-                </div>
-
-                <div class="flex flex-col gap-3 md:text-right">
-                    <p class="text-sm text-pink-200/70 font-serif italic">Crafted with celebration &amp; stardust</p>
-                    <p class="text-xs text-purple-300/45 font-mono uppercase tracking-widest">Happy Birthday • Forever Unforgettable</p>
-                </div>
-            </div>
+    <!-- Minimal Footer -->
+    <footer class="py-14 border-t border-white/5 bg-[#07040a]">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+            <h2 class="text-[13vw] sm:text-7xl leading-none tracking-tighter text-pink-300/15 font-bold select-none pointer-events-none font-serif">
+                MADHURA.
+            </h2>
+            <p class="text-[11px] text-purple-300/45 font-mono uppercase tracking-widest">
+                Happy Birthday • Forever Unforgettable
+            </p>
         </div>
     </footer>
 
-    <!-- Mobile-Friendly Lightbox Modal for Photos -->
-    <div id="photo-lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-6">
+    <!-- Minimal Lightbox Modal -->
+    <div id="photo-lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
         <button id="close-lightbox" type="button" aria-label="Close photo"
-            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 border border-pink-300/30 text-white flex items-center justify-center hover:bg-pink-500/30 active:scale-95 transition-all">
-            <iconify-icon icon="lucide:x" class="text-xl"></iconify-icon>
+            class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-pink-500/30 active:scale-95 transition-all">
+            <iconify-icon icon="lucide:x" class="text-lg"></iconify-icon>
         </button>
-        <div class="max-w-xl w-full flex flex-col items-center">
-            <img id="lightbox-img" src="" alt="Full view" class="max-h-[75vh] w-auto rounded-2xl border border-pink-400/25 shadow-2xl object-contain">
-            <p id="lightbox-caption" class="text-center text-sm sm:text-base text-pink-100/90 mt-4 font-serif italic px-2"></p>
-        </div>
+        <img id="lightbox-img" src="" alt="Madhura" class="max-h-[82vh] w-auto rounded-2xl border border-white/15 object-contain">
     </div>
 
     <script>
@@ -573,47 +389,24 @@
                 }
             });
         }, {
-            threshold: 0.08,
-            rootMargin: '0px 0px -30px 0px'
+            threshold: 0.05,
+            rootMargin: '0px 0px -20px 0px'
         });
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         // 2. Navbar Scroll Effect
         const nav = document.getElementById('main-nav');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 40) {
-                nav.classList.add('py-3.5', 'bg-[#07040a]/85', 'backdrop-blur-lg', 'border-b', 'border-pink-400/10');
-                nav.classList.remove('py-5', 'md:py-7');
+            if (window.scrollY > 30) {
+                nav.classList.add('py-3.5', 'bg-[#07040a]/85', 'backdrop-blur-md', 'border-b', 'border-white/5');
+                nav.classList.remove('py-5');
             } else {
-                nav.classList.remove('py-3.5', 'bg-[#07040a]/85', 'backdrop-blur-lg', 'border-b', 'border-pink-400/10');
-                nav.classList.add('py-5', 'md:py-7');
+                nav.classList.remove('py-3.5', 'bg-[#07040a]/85', 'backdrop-blur-md', 'border-b', 'border-white/5');
+                nav.classList.add('py-5');
             }
         }, { passive: true });
 
-        // 3. Responsive Parallax (Desktop only so mobile stays silky smooth)
-        const heroWrapper = document.getElementById('hero-content-wrapper');
-        window.addEventListener('scroll', () => {
-            const scrolled = window.scrollY;
-            const isDesktop = window.innerWidth >= 768;
-
-            if (isDesktop) {
-                document.querySelectorAll('.parallax-card-up').forEach(el => {
-                    el.style.setProperty('--scroll-offset-up', `${scrolled * -0.035}px`);
-                });
-                document.querySelectorAll('.parallax-card-down').forEach(el => {
-                    el.style.setProperty('--scroll-offset-down', `${scrolled * 0.035}px`);
-                });
-                if (scrolled < 900) {
-                    heroWrapper.style.transform = `translateY(${scrolled * 0.25}px)`;
-                    heroWrapper.style.opacity = Math.max(0, 1 - scrolled / 650);
-                }
-            } else {
-                heroWrapper.style.transform = 'none';
-                heroWrapper.style.opacity = '1';
-            }
-        }, { passive: true });
-
-        // 4. Live Clock
+        // 3. Live Clock
         function updateTime() {
             const clockEl = document.getElementById('current-time');
             const now = new Date();
@@ -626,7 +419,7 @@
         setInterval(updateTime, 30000);
         updateTime();
 
-        // 5. Glowing ASCII Horse Art Switcher
+        // 4. Glowing ASCII Horse Art Switcher
         const horsePoses = [
             {
                 art: [
@@ -699,7 +492,7 @@
             launchBurst(window.innerWidth / 2, window.innerHeight * 0.45, 22);
         });
 
-        // 6. Pink & Purple Stardust Confetti Engine
+        // 5. Pink & Purple Stardust Confetti
         const canvas = document.getElementById('celebration-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -717,16 +510,16 @@
         function launchBurst(x, y, count = 65) {
             for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const speed = 2.5 + Math.random() * 7.5;
+                const speed = 2.5 + Math.random() * 7;
                 particles.push({
                     x,
                     y,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed - 2.5,
-                    size: 2.5 + Math.random() * 4.5,
+                    size: 2 + Math.random() * 4,
                     color: palette[Math.floor(Math.random() * palette.length)],
                     alpha: 1,
-                    decay: 0.011 + Math.random() * 0.012,
+                    decay: 0.012 + Math.random() * 0.012,
                     gravity: 0.14
                 });
             }
@@ -748,7 +541,7 @@
                 ctx.globalAlpha = Math.max(0, p.alpha);
                 ctx.fillStyle = p.color;
                 ctx.shadowColor = p.color;
-                ctx.shadowBlur = 10;
+                ctx.shadowBlur = 8;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -763,16 +556,12 @@
             }
         }
 
-        // Hero Celebrate Button
         document.getElementById('hero-celebrate-btn').addEventListener('click', (e) => {
             const rect = e.currentTarget.getBoundingClientRect();
-            launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
-            setTimeout(() => {
-                document.getElementById('spirit').scrollIntoView({ behavior: 'smooth' });
-            }, 380);
+            launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 80);
         });
 
-        // 7. Interactive Candles & Surprise Note
+        // 6. Interactive Candles & Surprise Note
         let blownCount = 0;
         const candleStatus = document.getElementById('candle-status');
         document.querySelectorAll('.candle-btn').forEach(btn => {
@@ -782,14 +571,14 @@
                     flame.classList.add('blown-out');
                     blownCount++;
                     const rect = btn.getBoundingClientRect();
-                    launchBurst(rect.left + rect.width / 2, rect.top, 24);
+                    launchBurst(rect.left + rect.width / 2, rect.top, 22);
 
                     if (blownCount === 3) {
-                        candleStatus.textContent = '✨ Wish made! Your surprise is ready below ✨';
-                        launchBurst(window.innerWidth / 2, window.innerHeight / 2, 95);
+                        candleStatus.textContent = '✨ Wish made!';
+                        launchBurst(window.innerWidth / 2, window.innerHeight / 2, 85);
                         openSurprisePanel();
                     } else {
-                        candleStatus.textContent = `${3 - blownCount} flame${3 - blownCount > 1 ? 's' : ''} left — keep wishing`;
+                        candleStatus.textContent = `${3 - blownCount} flame${3 - blownCount > 1 ? 's' : ''} left`;
                     }
                 }
             });
@@ -807,19 +596,17 @@
 
         document.getElementById('open-surprise-btn').addEventListener('click', (e) => {
             const rect = e.currentTarget.getBoundingClientRect();
-            launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 90);
+            launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
             openSurprisePanel();
         });
 
-        // 8. Photo Lightbox Modal (Smartphone Tap Friendly)
+        // 7. Photo Lightbox Modal (No Captions)
         const lightbox = document.getElementById('photo-lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxCaption = document.getElementById('lightbox-caption');
 
         document.querySelectorAll('.gallery-item').forEach(item => {
             item.addEventListener('click', () => {
                 lightboxImg.src = item.dataset.img;
-                lightboxCaption.textContent = item.dataset.caption;
                 lightbox.classList.remove('hidden');
                 lightbox.classList.add('flex');
                 document.body.style.overflow = 'hidden';
@@ -837,7 +624,7 @@
             if (e.target === lightbox) closeLightbox();
         });
 
-        // 9. Gentle Synthesized Birthday Chime (Web Audio API, user-triggered only)
+        // 8. Gentle Synthesized Birthday Chime
         let audioCtx = null;
         let isPlaying = false;
         const audioBtn = document.getElementById('audio-toggle-btn');
@@ -849,7 +636,6 @@
             }
             if (audioCtx.state === 'suspended') audioCtx.resume();
 
-            // Soft harp-like Happy Birthday melody notes (Hz)
             const notes = [
                 [261.63, 0.0, 0.3], [261.63, 0.35, 0.25], [293.66, 0.65, 0.55], [261.63, 1.25, 0.55], [349.23, 1.85, 0.55], [329.63, 2.45, 0.9],
                 [261.63, 3.5, 0.3], [261.63, 3.85, 0.25], [293.66, 4.15, 0.55], [261.63, 4.75, 0.55], [392.00, 5.35, 0.55], [349.23, 5.95, 0.95]
@@ -883,7 +669,7 @@
         audioBtn.addEventListener('click', () => {
             if (!isPlaying) {
                 playBirthdayChime();
-                launchBurst(window.innerWidth - 60, 40, 20);
+                launchBurst(window.innerWidth - 60, 40, 18);
             } else if (audioCtx) {
                 audioCtx.suspend();
                 isPlaying = false;
