@@ -1,6 +1,5 @@
-# Happy Birthday, Madhura
 
-A smartphone-optimized, dark-editorial birthday website celebrating Madhura's individuality and love for horse riding, styled in a pink-and-purple palette and ready for static deployment on Vercel.
+
 
 ## Features
 - **Pink & Purple Editorial Theme**: Deep obsidian-violet backdrop (`#07040a`) with orchid pink and royal purple glows.
