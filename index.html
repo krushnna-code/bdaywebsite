@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -9,7 +10,9 @@
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --bg: #07040a;
@@ -17,7 +20,8 @@
             --purple: #c084fc;
         }
 
-        html, body {
+        html,
+        body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg);
             color: #fdf4ff;
@@ -49,12 +53,15 @@
 
         /* Glowing ASCII Horse Art */
         @keyframes neon-horse-pulse {
-            0%, 100% {
+
+            0%,
+            100% {
                 text-shadow:
                     0 0 6px rgba(244, 114, 182, 0.7),
                     0 0 18px rgba(217, 70, 239, 0.45),
                     0 0 32px rgba(168, 85, 247, 0.35);
             }
+
             50% {
                 text-shadow:
                     0 0 10px rgba(249, 168, 212, 0.95),
@@ -88,8 +95,17 @@
 
         /* Candle Flame Animation */
         @keyframes flicker {
-            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
-            50% { transform: scale(0.95, 1.06) rotate(2deg); opacity: 1; }
+
+            0%,
+            100% {
+                transform: scale(1) rotate(-2deg);
+                opacity: 0.95;
+            }
+
+            50% {
+                transform: scale(0.95, 1.06) rotate(2deg);
+                opacity: 1;
+            }
         }
 
         .candle-flame {
@@ -125,6 +141,7 @@
         }
     </style>
 </head>
+
 <body class="bg-[#07040a] text-[#fdf4ff] selection:bg-[#ec4899] selection:text-white">
 
     <canvas id="celebration-canvas"></canvas>
@@ -158,9 +175,12 @@
     </nav>
 
     <!-- Landing Page: Hero + Minimal Photo Strip (No Descriptions) -->
-    <section class="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-16 sm:pb-20 bg-[#07040a] overflow-hidden">
+    <section
+        class="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-16 sm:pb-20 bg-[#07040a] overflow-hidden">
         <!-- Subtle ambient pink-purple glow -->
-        <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[85vw] max-w-[600px] h-[280px] rounded-full bg-fuchsia-600/15 blur-[120px] pointer-events-none"></div>
+        <div
+            class="absolute top-12 left-1/2 -translate-x-1/2 w-[85vw] max-w-[600px] h-[280px] rounded-full bg-fuchsia-600/15 blur-[120px] pointer-events-none">
+        </div>
 
         <div class="max-w-5xl mx-auto px-5 sm:px-6 relative z-20 w-full">
             <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
@@ -178,7 +198,7 @@
                      ========================================================= -->
                 <div class="reveal" style="transition-delay: 140ms;">
                     <p class="text-sm sm:text-base text-purple-200/70 font-light leading-relaxed mb-8">
-                        Poise in the saddle, light in every room, and an untamed spirit entirely your own.
+                        WISH YOU STAY HAPPY MY SMOL SISTER!!!
                     </p>
                 </div>
 
@@ -188,34 +208,39 @@
                         class="px-6 py-3 rounded-full border border-pink-400/40 bg-[#140b1c] text-xs uppercase tracking-[0.2em] text-pink-100 hover:border-pink-300 hover:bg-[#1e1029] active:scale-95 transition-all">
                         Open Birthday Surprise ✨
                     </button>
-                    <span id="current-time" class="text-[11px] font-mono text-purple-300/45 tracking-widest uppercase">11:11 PM</span>
+                    <span id="current-time"
+                        class="text-[11px] font-mono text-purple-300/45 tracking-widest uppercase">11:11 PM</span>
                 </div>
             </div>
 
             <!-- Landing Page Photos (Clean, Minimalist, No Captions/Descriptions) -->
             <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" style="transition-delay: 300ms;">
-                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
-                        data-img="images/madhura-horse-dusk.png">
+                <button type="button"
+                    class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                    data-img="images/madhura-horse-dusk.png">
                     <img src="images/madhura-horse-dusk.png" alt="Madhura"
-                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                 </button>
 
-                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
-                        data-img="images/madhura-horse-arena.jpg">
+                <button type="button"
+                    class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                    data-img="images/madhura-horse-arena.jpg">
                     <img src="images/madhura-horse-arena.jpg" alt="Madhura"
-                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                 </button>
 
-                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
-                        data-img="images/madhura-saree.jpg">
+                <button type="button"
+                    class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                    data-img="images/madhura-saree.jpg">
                     <img src="images/madhura-saree.jpg" alt="Madhura"
-                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                 </button>
 
-                <button type="button" class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
-                        data-img="images/madhura-drive.jpg">
+                <button type="button"
+                    class="gallery-item group relative aspect-[3/4] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0912] focus:outline-none active:scale-[0.98] transition-all"
+                    data-img="images/madhura-drive.jpg">
                     <img src="images/madhura-drive.jpg" alt="Madhura"
-                         class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                 </button>
             </div>
         </div>
@@ -225,7 +250,8 @@
     <section id="spirit" class="py-20 sm:py-28 relative">
         <div class="max-w-3xl mx-auto px-5 sm:px-6">
             <div class="text-center reveal mb-12">
-                <span class="text-[11px] uppercase tracking-[0.25em] text-pink-300/70 font-mono block mb-3">In the Saddle</span>
+                <span class="text-[11px] uppercase tracking-[0.25em] text-pink-300/70 font-mono block mb-3">In the
+                    Saddle</span>
                 <h2 class="text-3xl sm:text-5xl font-serif text-pink-50">
                     Grace in motion, <span class="italic text-purple-300">wild at heart.</span>
                 </h2>
@@ -234,7 +260,8 @@
             <!-- Minimal Matte ASCII Card (No Gradient) -->
             <div class="reveal rounded-2xl border border-pink-400/20 bg-[#0d0812] p-5 sm:p-8 mb-14">
                 <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
-                    <span class="text-[11px] font-mono text-purple-300/55 uppercase tracking-wider">equine_spirit.ascii</span>
+                    <span
+                        class="text-[11px] font-mono text-purple-300/55 uppercase tracking-wider">equine_spirit.ascii</span>
                     <button id="toggle-horse-art" type="button"
                         class="px-3 py-1 rounded-full text-[11px] font-mono border border-pink-400/30 text-pink-200 hover:bg-pink-500/15 active:scale-95 transition-all">
                         switch pose
@@ -242,7 +269,8 @@
                 </div>
 
                 <div class="flex justify-center overflow-x-auto py-2">
-                    <pre id="ascii-horse-display" class="font-mono-art ascii-horse-glow text-pink-300 text-[8.5px] sm:text-xs md:text-sm select-none text-left"></pre>
+                    <pre id="ascii-horse-display"
+                        class="font-mono-art ascii-horse-glow text-pink-300 text-[8.5px] sm:text-xs md:text-sm select-none text-left"></pre>
                 </div>
 
                 <p id="ascii-caption" class="text-center text-xs text-purple-200/50 mt-4 font-serif italic">
@@ -257,13 +285,17 @@
                  ========================================================= -->
             <div class="space-y-6 text-sm sm:text-base text-purple-100/75 font-light leading-relaxed reveal">
                 <p>
-                    There is a rare kind of poetry in the way you belong to the saddle. Horse riding isn't just a pastime for you—it is a quiet language spoken through balance, trust, and steady breath. When you are beside a horse, the noise of the world fades into the rhythm of hooves, leaving only presence, courage, and calm command.
+                    Dont let anyone's word demotivate you to quit and set you back, you will always find your way out
                 </p>
                 <p>
-                    It takes a special kind of heart to earn the trust of a creature so powerful and sensitive. You carry that same gentle strength into every corner of your life—unhurried, authentic, and effortlessly radiant. Your individuality shines brightest when you are true to what you love.
+                    It takes a special kind of heart to earn the trust of a creature so powerful and sensitive. You
+                    carry that same gentle strength into every corner of your life—unhurried, authentic, and
+                    effortlessly radiant. Your individuality shines brightest when you are true to what you love.
                 </p>
                 <p>
-                    As you step into a brand-new year, may your trails always be wide and sunlit, your leaps fearless, and your spirit forever free. Keep chasing horizons at your own pace, Madhura—the best rides are still ahead of you.
+                    As you step into a brand-new year, may your trails always be wide and sunlit, your leaps fearless,
+                    and your spirit forever free. Keep chasing horizons at your own pace, Madhura—the best rides are
+                    still ahead of you.
                 </p>
             </div>
         </div>
@@ -274,10 +306,12 @@
         <div class="max-w-5xl mx-auto px-5 sm:px-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 <!-- Card 1 - Solid Pinkish-Orchid -->
-                <div class="reveal bg-[#f472b6] rounded-3xl p-8 sm:p-10 aspect-[4/4.2] sm:aspect-[4/4.5] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                <div
+                    class="reveal bg-[#f472b6] rounded-3xl p-8 sm:p-10 aspect-[4/4.2] sm:aspect-[4/4.5] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                     <div class="flex justify-between items-start">
                         <iconify-icon icon="lucide:star" class="text-[#120718] text-2xl"></iconify-icon>
-                        <span class="text-[#120718] font-mono text-xs border border-[#120718]/25 px-2.5 py-0.5 rounded-full">01</span>
+                        <span
+                            class="text-[#120718] font-mono text-xs border border-[#120718]/25 px-2.5 py-0.5 rounded-full">01</span>
                     </div>
 
                     <div>
@@ -285,16 +319,19 @@
                             Untamed <br />Grace
                         </h3>
                         <p class="text-[#120718]/80 text-sm sm:text-base leading-relaxed font-normal">
-                            You carry a spark that turns ordinary moments into memories—poised in the saddle, luminous everywhere else.
+                            You carry a spark that turns ordinary moments into memories—poised in the saddle, luminous
+                            everywhere else.
                         </p>
                     </div>
                 </div>
 
                 <!-- Card 2 - Solid Matte Plum-Obsidian -->
-                <div class="reveal bg-[#0e0913] border border-purple-400/25 rounded-3xl p-8 sm:p-10 aspect-[4/4.2] sm:aspect-[4/4.5] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1" style="transition-delay: 100ms;">
+                <div class="reveal bg-[#0e0913] border border-purple-400/25 rounded-3xl p-8 sm:p-10 aspect-[4/4.2] sm:aspect-[4/4.5] flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+                    style="transition-delay: 100ms;">
                     <div class="flex justify-between items-start">
                         <iconify-icon icon="lucide:sparkles" class="text-purple-300 text-2xl"></iconify-icon>
-                        <span class="text-purple-300/60 font-mono text-xs border border-purple-300/20 px-2.5 py-0.5 rounded-full">02</span>
+                        <span
+                            class="text-purple-300/60 font-mono text-xs border border-purple-300/20 px-2.5 py-0.5 rounded-full">02</span>
                     </div>
 
                     <div>
@@ -302,7 +339,8 @@
                             Fearless <br />Horizons
                         </h3>
                         <p class="text-purple-200/70 text-sm sm:text-base leading-relaxed font-light">
-                            Every year adds a deeper stride. May this chapter bring new adventures, calm confidence, and boundless joy.
+                            Every year adds a deeper stride. May this chapter bring new adventures, calm confidence, and
+                            boundless joy.
                         </p>
                     </div>
                 </div>
@@ -323,16 +361,24 @@
 
                 <!-- Minimal Candles -->
                 <div class="flex items-center justify-center gap-7 mb-7" id="candles-row">
-                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 1">
-                        <span class="candle-flame w-3.5 h-5 rounded-full bg-pink-300 shadow-[0_0_16px_#f472b6] mb-1 block"></span>
+                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2"
+                        aria-label="Blow out candle 1">
+                        <span
+                            class="candle-flame w-3.5 h-5 rounded-full bg-pink-300 shadow-[0_0_16px_#f472b6] mb-1 block"></span>
                         <span class="w-2.5 h-10 rounded-t-sm bg-pink-400/80 block"></span>
                     </button>
-                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 2">
-                        <span class="candle-flame w-3.5 h-6 rounded-full bg-fuchsia-300 shadow-[0_0_18px_#e879f9] mb-1 block" style="animation-delay: 0.3s;"></span>
+                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2"
+                        aria-label="Blow out candle 2">
+                        <span
+                            class="candle-flame w-3.5 h-6 rounded-full bg-fuchsia-300 shadow-[0_0_18px_#e879f9] mb-1 block"
+                            style="animation-delay: 0.3s;"></span>
                         <span class="w-2.5 h-12 rounded-t-sm bg-purple-400/80 block"></span>
                     </button>
-                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2" aria-label="Blow out candle 3">
-                        <span class="candle-flame w-3.5 h-5 rounded-full bg-purple-200 shadow-[0_0_16px_#c084fc] mb-1 block" style="animation-delay: 0.6s;"></span>
+                    <button type="button" class="candle-btn flex flex-col items-center focus:outline-none p-2"
+                        aria-label="Blow out candle 3">
+                        <span
+                            class="candle-flame w-3.5 h-5 rounded-full bg-purple-200 shadow-[0_0_16px_#c084fc] mb-1 block"
+                            style="animation-delay: 0.6s;"></span>
                         <span class="w-2.5 h-10 rounded-t-sm bg-fuchsia-400/80 block"></span>
                     </button>
                 </div>
@@ -353,12 +399,15 @@
                      ========================================================= -->
                 <div id="surprise-panel" class="surprise-panel text-left mt-7">
                     <div class="rounded-2xl border border-pink-400/20 bg-[#08050b] p-6 space-y-3">
-                        <span class="text-[11px] font-mono uppercase tracking-widest text-pink-300 block">For Madhura</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-pink-300 block">For
+                            Madhura</span>
                         <p class="font-serif italic text-lg sm:text-xl text-pink-100 leading-snug">
-                            "May your spirit stay as boundless as an open pasture, and your joy as luminous as twilight."
+                            "May your spirit stay as boundless as an open pasture, and your joy as luminous as
+                            twilight."
                         </p>
                         <p class="text-sm text-purple-200/75 font-light leading-relaxed">
-                            Here is to another year of bold dreams, effortless grace, unforgettable rides, and moments that make you smile just like the sunshine. Happy Birthday, Madhura!
+                            Here is to another year of bold dreams, effortless grace, unforgettable rides, and moments
+                            that make you smile just like the sunshine. Happy Birthday, Madhura!
                         </p>
                     </div>
                 </div>
@@ -368,8 +417,10 @@
 
     <!-- Minimal Footer -->
     <footer class="py-14 border-t border-white/5 bg-[#07040a]">
-        <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
-            <h2 class="text-[13vw] sm:text-7xl leading-none tracking-tighter text-pink-300/15 font-bold select-none pointer-events-none font-serif">
+        <div
+            class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+            <h2
+                class="text-[13vw] sm:text-7xl leading-none tracking-tighter text-pink-300/15 font-bold select-none pointer-events-none font-serif">
                 MADHURA.
             </h2>
             <p class="text-[11px] text-purple-300/45 font-mono uppercase tracking-widest">
@@ -379,17 +430,21 @@
     </footer>
 
     <!-- Minimal Lightbox Modal -->
-    <div id="photo-lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div id="photo-lightbox"
+        class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
         <button id="close-lightbox" type="button" aria-label="Close photo"
             class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-pink-500/30 active:scale-95 transition-all">
             <iconify-icon icon="lucide:x" class="text-lg"></iconify-icon>
         </button>
-        <img id="lightbox-img" src="" alt="Madhura" class="max-h-[82vh] w-auto rounded-2xl border border-white/15 object-contain">
+        <img id="lightbox-img" src="" alt="Madhura"
+            class="max-h-[82vh] w-auto rounded-2xl border border-white/15 object-contain">
     </div>
 
     <!-- Landing Page Surprise Birthday Wish Modal -->
-    <div id="hero-wish-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/85 backdrop-blur-md p-5">
-        <div class="relative w-full max-w-md rounded-3xl border border-pink-400/30 bg-[#0e0913] p-7 sm:p-9 text-center shadow-2xl">
+    <div id="hero-wish-modal"
+        class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/85 backdrop-blur-md p-5">
+        <div
+            class="relative w-full max-w-md rounded-3xl border border-pink-400/30 bg-[#0e0913] p-7 sm:p-9 text-center shadow-2xl">
             <button id="close-wish-modal" type="button" aria-label="Close birthday wish"
                 class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 border border-white/15 text-pink-200 flex items-center justify-center hover:bg-pink-500/20 active:scale-95 transition-all">
                 <iconify-icon icon="lucide:x" class="text-base"></iconify-icon>
@@ -407,7 +462,7 @@
                  This message appears when "Open Birthday Surprise" is clicked.
                  ========================================================= -->
             <p class="text-sm sm:text-base text-purple-100/80 font-light leading-relaxed mb-6">
-                Wishing you a year filled with fearless rides, sunlit mornings, quiet happiness, and every dream your heart is chasing. Never lose your spark—today and always, shine bright!
+                I Hope you grow and be more independent in the upcoming years, get what you want
             </p>
 
             <button id="wish-modal-sparkle" type="button"
@@ -736,4 +791,5 @@
         });
     </script>
 </body>
+
 </html>
